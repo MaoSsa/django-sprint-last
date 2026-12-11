@@ -3,10 +3,12 @@
   Лента записей
 {% endblock %}
 {% block content %}
-  <h1 class="mb-5">Лента записей</h1>
-  {% for post in post_list %}
+  {% for post in page_obj %}
     <article class="mb-5">
       {% include "includes/post_card.html" %}
     </article>
+  {% empty %}
+    <p class="text-center text-muted">Публикаций пока нет</p>
   {% endfor %}
+  {% include "includes/paginator.html" %}
 {% endblock %}
