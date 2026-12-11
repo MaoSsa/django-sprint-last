@@ -20,7 +20,10 @@ class PostForm(ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['pub_date'].required = False
+        date_field = self.fields['pub_date']
+        date_field.required = False
+        timezone_name = timezone.get_current_timezone_name()
+        date_field.help_text = f'Время в часовом поясе {timezone_name}.'
         pub_date = self.instance.pub_date
         if pub_date and pub_date > timezone.now():
             self.initial['schedule_publication'] = True
