@@ -18,6 +18,7 @@ class Category(PublishedAndCreatedAt):
     )
 
     class Meta(PublishedAndCreatedAt.Meta):
+        ordering = ('title',)
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
 
@@ -29,6 +30,7 @@ class Location(PublishedAndCreatedAt):
     name = models.CharField('Название места', max_length=FIELDS_MAX_LENGTH)
 
     class Meta(PublishedAndCreatedAt.Meta):
+        ordering = ('created_at',)
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 

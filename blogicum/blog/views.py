@@ -23,20 +23,22 @@ def filtered_select_posts(posts, viewer=None):
         visible |= Q(author=viewer)
     return posts.select_related('author', 'category', 'location').filter(
         visible,
-    )
+    )   
+
+
+def with_comment_count(posts):
+    return posts.annotate(comment_count=Count('comments'))
 
 
 def paginate_posts(request, posts):
-    posts = posts.annotate(comment_count=Count('comments')).order_by(
-        '-pub_date', '-pk',
-    )
+    posts = posts.order_by('-pub_date', '-pk')
     return Paginator(posts, POSTS_BY_PAGE).get_page(request.GET.get('page'))
 
 
 def index(request):
     posts = filtered_select_posts(Post.objects)
     return render(request, 'blog/index.html', {
-        'page_obj': paginate_posts(request, posts),
+        'page_obj': paginate_posts(request, with_comment_count(posts)),
     })
 
 
@@ -138,7 +140,7 @@ def category_posts(request, category_slug):
     )
     post_list = filtered_select_posts(category.posts)
     return render(request, 'blog/category.html', {
-        'page_obj': paginate_posts(request, post_list),
+        'page_obj': paginate_posts(request, with_comment_count(post_list)),
         'category': category
     })
 
@@ -150,7 +152,7 @@ def profile(request, username):
         posts = filtered_select_posts(posts)
     return render(request, 'blog/profile.html', {
         'profile': profile_user,
-        'page_obj': paginate_posts(request, posts),
+        'page_obj': paginate_posts(request, with_comment_count(posts)),
     })
 
 
